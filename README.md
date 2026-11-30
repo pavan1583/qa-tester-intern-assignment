@@ -56,29 +56,3 @@ python -m pytest --html=reports/report.html --self-contained-html
 ```
 
 The manual test plan and API tests are separate assignment deliverables. Investigate and reproduce failures before reporting them as defects.
-
-
-## API tests (Reqres)
-
-The file `tests/test_api.py` contains four automated API checks against `https://reqres.in`:
-
-1. GET `/api/users?page=2` — asserts HTTP 200 and user-list response structure.
-2. POST `/api/users` — asserts HTTP 201 and the returned `name`, `job`, `id`, and `createdAt` fields.
-3. POST `/api/login` with a missing password — asserts HTTP 400 and the validation error.
-4. GET `/api/users/23` — asserts HTTP 404 and an empty JSON object.
-
-The classic `/api/*` demo endpoints used here are documented by ReqRes as usable without an API key. They have a shared daily request limit; keep the suite's request volume low.
-
-Run the API tests only:
-
-```powershell
-python -m pytest tests/test_api.py
-```
-
-Run UI and API tests together:
-
-```powershell
-python -m pytest
-```
-
-Note: Reqres is a hosted demo API. Network availability, rate limits, and service-side behavior can affect test execution. A failed request should be inspected before treating it as an application defect.
